@@ -3,28 +3,28 @@
   :url "https://tolgraven.se"
 
   ;; Application-owned dependencies; Shadow owns its compiler graph in :provided.
-  :dependencies [[org.clojure/clojure "1.12.6"]
+  :dependencies [[org.clojure/clojure "1.12.8"]
                  [org.clojure/data.json "2.5.2"]
                  [org.clojure/tools.cli "1.4.256"]
                  [nrepl "1.8.0"]
-                 [com.cognitect/transit-clj "1.1.363"]
+                 [com.cognitect/transit-clj "1.2.372"]
                  [org.clojure/core.async "1.9.865"]
                  [hiccup "2.0.0"]
                  [expound "0.9.0"]
-                 [metosin/malli "0.20.2"]
+                 [metosin/malli "0.20.4"]
 
                  [org.clojure/java.jdbc "0.7.12"]
-                 [org.postgresql/postgresql "42.7.13"]
+                 [org.postgresql/postgresql "42.7.15"]
                  [cprop "0.1.21"] ;env loading
                  [clj-http "3.13.1"]
-                 [cheshire "6.2.0"] ; clj-http's :as :json / JSON request adapter
+                 [cheshire "6.2.1"] ; clj-http's :as :json / JSON request adapter
 
                  [luminus-transit "0.1.6"]
                  [luminus-undertow "0.1.18"]
 
-                 [markdown-clj "1.12.10"]
+                 [markdown-clj "1.12.16"]
 
-                 [metosin/jsonista "1.0.1"]
+                 [metosin/jsonista "1.0.2"]
                  [metosin/muuntaja "0.6.12"]
                  [metosin/reitit-core "0.11.0"]
                  [metosin/reitit-ring "0.11.0"]
@@ -37,13 +37,13 @@
 
                  [mount "0.1.24"]
 
-                 [org.clojure/tools.logging "1.3.1"]
+                 [org.clojure/tools.logging "1.3.2"]
                  [com.taoensso/timbre "6.8.0" :exclusions [org.clojure/tools.reader]]
-                 [com.taoensso/encore "3.172.1"]
+                 [com.taoensso/encore "3.173.1"]
                  [com.fzakaria/slf4j-timbre "0.4.1" :exclusions [org.slf4j/slf4j-api]] ; Java SLF4J callers use Timbre.
                  [io.aviso/pretty "1.4.4"] ;pretty exceptions, pretty logging...
 
-                 [ring/ring-core "1.15.5"]
+                 [ring/ring-core "1.15.6"]
                  [ring/ring-defaults "0.7.1"]
                  [amalloy/ring-gzip-middleware "0.1.4"]
                  [ring-partial-content "2.1.0"] ; handle safari video playback / 206 response
@@ -58,17 +58,17 @@
   :managed-dependencies [;; Codox injects an old analyzer: align it with Shadow 3.5.5.
                          [org.clojure/clojurescript "1.12.145"]
                          [org.clojure/core.rrb-vector "0.2.1"]
-                         [commons-io "2.21.0"]
-                         [org.clojure/core.memoize "1.1.266"]
-                         [org.clojure/core.cache "1.1.234"]
-                         [org.clojure/data.priority-map "1.2.0"]
-                         [cheshire "6.2.0"]
-                         [com.fasterxml.jackson.core/jackson-core "2.22.2"]
-                         [com.fasterxml.jackson.core/jackson-databind "2.22.2"]
-                         [com.fasterxml.jackson.core/jackson-annotations "2.22"]
-                         [com.fasterxml.jackson.dataformat/jackson-dataformat-smile "2.22.2"]
-                         [com.fasterxml.jackson.dataformat/jackson-dataformat-cbor "2.22.2"]
-                         [com.fasterxml.jackson.datatype/jackson-datatype-jsr310 "2.22.2"]]
+                         [commons-io "2.22.0"]
+                         [org.clojure/core.memoize "1.2.281"]
+                         [org.clojure/core.cache "1.2.999"]
+                         [org.clojure/data.priority-map "1.2.1"]
+                         [cheshire "6.2.1"]
+                         [com.fasterxml.jackson.core/jackson-core "2.23.0"]
+                         [com.fasterxml.jackson.core/jackson-databind "2.23.0"]
+                         [com.fasterxml.jackson.core/jackson-annotations "2.23"]
+                         [com.fasterxml.jackson.dataformat/jackson-dataformat-smile "2.23.0"]
+                         [com.fasterxml.jackson.dataformat/jackson-dataformat-cbor "2.23.0"]
+                         [com.fasterxml.jackson.datatype/jackson-datatype-jsr310 "2.23.0"]]
 
   :min-lein-version "2.0.0"
 
@@ -98,7 +98,7 @@
    :source-uri "https://github.com/tolgraven/tolgraven/blob/master/{filepath}#L{line}"}
 
   :profiles
-  {:provided {:dependencies [[thheller/shadow-cljs "3.5.5"]
+  {:provided {:dependencies [[thheller/shadow-cljs "3.5.15"]
                              [com.cognitect/transit-cljs "0.8.280"]
                              [cljs-ajax "0.8.4"]
                              [com.andrewmcveigh/cljs-time "0.5.2"]
@@ -113,7 +113,7 @@
    :project/dev  {:jvm-opts ["-Dconf=config/local.dev.edn" "-XX:-OmitStackTraceInFastThrow"]
                   :dependencies [[binaryage/devtools "1.0.7"]
                                  [prone "2021-04-23"]
-                                 [ring/ring-devel "1.15.5"]]
+                                 [ring/ring-devel "1.15.6"]]
                   :plugins      [[cider/cider-nrepl "0.57.0"]]
 
                   :source-paths ["env/dev/clj" "env/dev/cljs"]
@@ -149,7 +149,7 @@
 
    ;; Optional tools/experiments remain available without burdening every build.
    :s3-publish {:plugins [[s3-wagon-private "1.3.5"]]}
-   :legacy-debug {:managed-dependencies [[mvxcvi/puget "1.3.2"]]
+   :legacy-debug {:managed-dependencies [[mvxcvi/puget "1.3.4"]]
                   :dependencies [[re-frisk "1.7.1"]
                                  [day8.re-frame/re-frame-10x "1.12.3" :exclusions [superstructor/re-highlight]]]}
    :experiments {:source-paths ["experiments/clj"]
