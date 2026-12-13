@@ -25,7 +25,7 @@
                  [cprop "0.1.21"] ;env loading
                  [clj-http "3.13.1"]
                  [org.jsoup/jsoup "1.23.2"]
-                 [cheshire "6.2.0"] ; clj-http's :as :json / JSON request adapter
+                 [cheshire "6.2.1"] ; clj-http's :as :json / JSON request adapter
 
                  [luminus-transit "0.1.6"]
                  [luminus/ring-undertow-adapter "1.3.1"]
@@ -75,13 +75,14 @@
                          [org.clojure/core.memoize "1.2.281"]
                          [org.clojure/core.cache "1.2.999"]
                          [org.clojure/data.priority-map "1.2.1"]
-                         [cheshire "6.2.0"]
-                         [com.fasterxml.jackson.core/jackson-core "2.22.3"]
-                         [com.fasterxml.jackson.core/jackson-databind "2.22.3"]
+                         [cheshire "6.2.1"]
+                         [com.cognitect/transit-java "1.1.411"]
+                         [com.fasterxml.jackson.core/jackson-core "2.22.4"]
+                         [com.fasterxml.jackson.core/jackson-databind "2.22.4"]
                          [com.fasterxml.jackson.core/jackson-annotations "2.22"]
-                         [com.fasterxml.jackson.dataformat/jackson-dataformat-smile "2.22.3"]
-                         [com.fasterxml.jackson.dataformat/jackson-dataformat-cbor "2.22.3"]
-                         [com.fasterxml.jackson.datatype/jackson-datatype-jsr310 "2.22.3"]]
+                         [com.fasterxml.jackson.dataformat/jackson-dataformat-smile "2.22.4"]
+                         [com.fasterxml.jackson.dataformat/jackson-dataformat-cbor "2.22.4"]
+                         [com.fasterxml.jackson.datatype/jackson-datatype-jsr310 "2.22.4"]]
 
   :min-lein-version "2.0.0"
 
