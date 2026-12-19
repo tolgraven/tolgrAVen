@@ -7,7 +7,7 @@ import venv
 
 ROOT = Path(__file__).resolve().parents[2]
 ENVIRONMENT = ROOT / ".local-wip/python"
-PACKAGES = {"fonttools": "4.60.2", "Brotli": "1.2.0"}
+PACKAGES = {"fonttools": "4.60.2", "Brotli": "1.2.1"}
 PROBE = ("from importlib.metadata import version; from fontTools import subset; "
          "import brotli; " + "; ".join(
              f"assert version({name!r}) == {version!r}"

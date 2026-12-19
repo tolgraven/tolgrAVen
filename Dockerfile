@@ -1,20 +1,24 @@
 # syntax=docker/dockerfile:1
 # Ordinary builds use the finished dependencies; BUILDER_IMAGE=prefab builds locally.
-ARG BUILDER_IMAGE=registry.bux.tolgraven.se/tolgraven/builder:deps-04c0a05f90ed22fe
+ARG BUILDER_IMAGE=registry.bux.tolgraven.se/tolgraven/builder:deps-2a4ade29ef69e7ed
 ARG TOOLCHAIN_IMAGE=toolchain
 # BEGIN TOOLCHAIN FALLBACK
-ARG INFRA_REVISION=1
-FROM --platform=$BUILDPLATFORM babashka/babashka:1.13.225@sha256:0dd6985b8492b3bde9defbd95a7e7daf7d6fcb08102df9de4f07337f99d000a2 AS babashka
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:43ac6c60b8f89723f746e8a92ce91abd5017e627ce1ddfe4238355d3a30b772c AS node
+ARG INFRA_REVISION=2
+FROM --platform=$BUILDPLATFORM babashka/babashka:1.13.232@sha256:447034710e20f013c12984bfd987f3454a4920723b5e65815b4a86c0bdc141fb AS babashka
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS node
 # Runtime executables follow the target even when the compiler is native.
-FROM --platform=$TARGETPLATFORM babashka/babashka:1.13.225@sha256:0dd6985b8492b3bde9defbd95a7e7daf7d6fcb08102df9de4f07337f99d000a2 AS runtime-babashka
-FROM --platform=$TARGETPLATFORM node:22-bookworm-slim@sha256:43ac6c60b8f89723f746e8a92ce91abd5017e627ce1ddfe4238355d3a30b772c AS runtime-node
-FROM --platform=$TARGETPLATFORM eclipse-temurin:21-jre-jammy@sha256:f04fb34e053148344e83317976114ec3f37e4b830ec8bdab5a2fe3cecd7d010b AS runtime-dependencies
+FROM --platform=$TARGETPLATFORM babashka/babashka:1.13.232@sha256:447034710e20f013c12984bfd987f3454a4920723b5e65815b4a86c0bdc141fb AS runtime-babashka
+FROM --platform=$TARGETPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS runtime-node
+FROM --platform=$TARGETPLATFORM eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c AS runtime-dependencies
 ENV PYTHONPATH=/opt/fonttools
 ARG INFRA_REVISION
 RUN apt-get update \
- && apt-get install -y --no-install-recommends imagemagick webp python3-pip \
- && python3 -m pip install --no-cache-dir --no-deps --target /opt/fonttools fonttools==4.60.2 Brotli==1.2.0 \
+ && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends \
+ && apt-get install -y --no-install-recommends apt libbrotli1 libssl3 imagemagick webp python3-pip \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libbrotli1)" ge 1.0.9-2ubuntu0.1 \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' apt)" ge 2.4.15ubuntu0.1 \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libssl3)" ge 3.0.2-0ubuntu1.30 \
+ && python3 -m pip install --no-cache-dir --no-deps --target /opt/fonttools fonttools==4.60.2 Brotli==1.2.1 \
  && python3 -c "from fontTools import subset; import brotli" \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=runtime-babashka /usr/local/bin/bb /usr/local/bin/bb
@@ -34,7 +38,7 @@ ENV PYTHONPATH=/opt/fonttools
 ARG INFRA_REVISION
 RUN apt-get update \
  && apt-get install -y --no-install-recommends imagemagick webp python3-pip \
- && python3 -m pip install --no-cache-dir --no-deps --target /opt/fonttools fonttools==4.60.2 Brotli==1.2.0 \
+ && python3 -m pip install --no-cache-dir --no-deps --target /opt/fonttools fonttools==4.60.2 Brotli==1.2.1 \
  && python3 -c "from fontTools import subset; import brotli" \
  && rm -rf /var/lib/apt/lists/* \
  && mkdir /tmp/image-codec-check \

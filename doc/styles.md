@@ -362,7 +362,7 @@ The dependency prefab supplies Python/fontTools and Brotli in the compiler and
 runtime roots. For local development, install Python 3 with `venv`/pip support
 (`python3-venv` on distributions that package it separately). `lein repl`, including
 `repl-classic`, runs `scripts/dev/python.py` before application startup. The script
-creates `.local-wip/python`, installs `fonttools==4.60.2` and `Brotli==1.2.0`, and
+creates `.local-wip/python`, installs `fonttools==4.60.2` and `Brotli==1.2.1`, and
 checks both imports and package versions. Healthy environments need no network
 access; failed or partial installation is retried on the next setup. The first
 setup needs access to the Python package registry. Use `bb dev:setup` to run it

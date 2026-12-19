@@ -36,7 +36,7 @@ class DevelopmentPythonTest(unittest.TestCase):
             self.assertEqual(2, builder.return_value.create.call_count)
             install = run.call_args_list[1].args[0]
             self.assertIn("fonttools==4.60.2", install)
-            self.assertIn("Brotli==1.2.0", install)
+            self.assertIn("Brotli==1.2.1", install)
             self.assertIn("--no-deps", install)
             self.assertIn("--force-reinstall", install)
 
