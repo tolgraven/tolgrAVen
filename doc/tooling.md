@@ -2,7 +2,7 @@
 
 Install Babashka 1.13.225 or newer (`brew install babashka` on macOS). `bb tasks`
 shows the local command catalog. Docker builders and the upload runtime pin
-1.13.225 by the official multi-architecture image digest. No Maven download is
+1.13.232 by the official multi-architecture image digest. No Maven download is
 needed to run these tasks; they use Babashka's built-in libraries.
 
 | Owner | Commands / programs | Callers and runtime |

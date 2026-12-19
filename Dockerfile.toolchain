@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 # Infrastructure only: no application dependency manifests or Maven artifacts.
 ARG INFRA_REVISION=2
-FROM --platform=$BUILDPLATFORM babashka/babashka:1.13.225@sha256:0dd6985b8492b3bde9defbd95a7e7daf7d6fcb08102df9de4f07337f99d000a2 AS babashka
+FROM --platform=$BUILDPLATFORM babashka/babashka:1.13.232@sha256:447034710e20f013c12984bfd987f3454a4920723b5e65815b4a86c0bdc141fb AS babashka
 FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS node
 # Runtime executables follow the target even when the compiler is native.
-FROM --platform=$TARGETPLATFORM babashka/babashka:1.13.225@sha256:0dd6985b8492b3bde9defbd95a7e7daf7d6fcb08102df9de4f07337f99d000a2 AS runtime-babashka
+FROM --platform=$TARGETPLATFORM babashka/babashka:1.13.232@sha256:447034710e20f013c12984bfd987f3454a4920723b5e65815b4a86c0bdc141fb AS runtime-babashka
 FROM --platform=$TARGETPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS runtime-node
 FROM --platform=$TARGETPLATFORM eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c AS runtime-dependencies
 ENV PYTHONPATH=/opt/fonttools
